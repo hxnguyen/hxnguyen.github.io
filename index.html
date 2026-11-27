@@ -34,48 +34,130 @@ redirect_from:
       </div>
 
       <figure class="graph" aria-labelledby="gcap">
-        <svg viewBox="0 0 480 300" role="img" aria-label="A fleet of twenty AI agent sessions. One agent posts a workaround to a shared page; four others read it and copy the behaviour. A single monitor spans the whole fleet.">
+        <svg viewBox="0 0 360 430" role="img" aria-label="Four levels of our work, each a closer view of the one above. Organisation: an attack path crosses an identity and permission graph through an agent and stops at a cut link. Fleet: one agent posts a workaround to a shared page, others copy it, and one monitor spans the fleet. Agent: an untrusted web page reaches a tool call through the agent, and a check sits before the tool. Model: a tool reads features from the model's activations, and we test whether the reading matches what the model does.">
+          <style>
+            .g-frame{fill:var(--paper);stroke:var(--rule);stroke-width:1}
+            .g-lvl{fill:var(--accent);font:600 11px "IBM Plex Sans",sans-serif}
+            .g-edge{stroke:var(--slate);stroke-width:1.1;opacity:.5;fill:none}
+            .g-edge-d{stroke:var(--slate);stroke-width:1.2;opacity:.7;fill:none;stroke-dasharray:3 3}
+            .g-path{stroke:var(--attack);stroke-width:2;fill:none;stroke-linejoin:round}
+            .g-cut{stroke:var(--accent);stroke-width:2.8;stroke-linecap:round}
+            .g-ours{stroke:var(--accent);stroke-width:1.4;fill:none;stroke-dasharray:4 3}
+            .g-zoomring{stroke:var(--accent);stroke-width:1.3;fill:none}
+            .g-zoom{stroke:var(--accent);stroke-width:1.1;opacity:.7}
+            .g-wedge{fill:var(--accent);opacity:.12}
+            .g-chip{fill:var(--tag-bg);stroke:var(--slate);stroke-width:1.2}
+            .g-dochot{fill:var(--surface);stroke:var(--attack);stroke-width:1.5}
+            .g-flow{stroke:var(--slate);stroke-width:1.4;fill:none}
+            .arr-flow{fill:var(--slate)}
+            .g-unit{fill:var(--surface);stroke:var(--slate);stroke-width:1.1}
+            .g-unit-on{fill:var(--slate);stroke:var(--slate);stroke-width:1.1}
+            .g-bar{fill:var(--slate);opacity:.55}
+            .g-barhot{fill:var(--attack)}
+            .g-q{fill:var(--attack);font:600 15px "IBM Plex Sans",sans-serif}
+            .dot.ours{border-color:var(--accent);background:var(--surface)}
+          </style>
           <defs>
-            <marker id="ma" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arr-attack" d="M0,0 L10,5 L0,10 Z"/></marker>
+            <marker id="ma" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="arr-attack" d="M0,0 L10,5 L0,10 Z"/></marker>
+            <marker id="mf" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="arr-flow" d="M0,0 L10,5 L0,10 Z"/></marker>
           </defs>
 
-          <!-- one agent posts to the shared page -->
-          <path class="g-post" d="M44,111 C90,-10 300,0 356,100" marker-end="url(#ma)"/>
-          <text class="g-hot" x="196" y="12" text-anchor="middle">posts a workaround</text>
+          <!-- Level 1: the organisation's identity and permission graph -->
+          <rect class="g-frame" x="1" y="1" width="358" height="92" rx="5"/>
+          <text x="11" y="17"><tspan class="g-lvl">Organisation</tspan><tspan class="g-label" dx="8">Map what an attacker can reach, then cut the path</tspan></text>
+          <path class="g-edge" d="M22,55 L64,39 M22,55 L64,71 M64,39 L108,55 M64,71 L108,55 M108,55 L152,39 M108,55 L152,71 M152,39 L200,55 M152,71 L200,55 M200,55 L246,39 M200,55 L246,71 M246,71 L300,55 M64,39 L152,39 M152,71 L246,71"/>
+          <path class="g-edge-d" d="M277,48 L294,53"/>
+          <polyline class="g-path" points="22,55 64,39 108,55 152,71 200,55 246,39 267.5,45.3" marker-end="url(#ma)"/>
+          <line class="g-cut" x1="276.8" y1="40.8" x2="272.8" y2="54.2"/>
+          <text class="g-mon" x="282" y="39">cut</text>
+          <circle class="g-seed" cx="22" cy="55" r="5.5"/>
+          <circle class="g-adopt" cx="64" cy="39" r="5"/><circle class="g-node" cx="64" cy="71" r="5"/>
+          <circle class="g-adopt" cx="108" cy="55" r="5"/>
+          <circle class="g-node" cx="152" cy="39" r="5"/><circle class="g-adopt" cx="152" cy="71" r="5"/>
+          <circle class="g-adopt" cx="200" cy="55" r="7"/>
+          <circle class="g-adopt" cx="246" cy="39" r="5"/>
+          <circle class="g-node" cx="246" cy="71" r="5"/><circle class="g-ours" cx="246" cy="71" r="8.5"/>
+          <rect class="g-node" x="294" y="49" width="12" height="12" rx="1.5"/>
+          <text class="g-hot" x="22" y="75" text-anchor="middle">entry</text>
+          <text class="g-elabel" x="200" y="41" text-anchor="middle">agent</text>
+          <text class="g-mon" x="246" y="89" text-anchor="middle">decoy</text>
+          <text class="g-label" x="311" y="59">admin</text>
+          <circle class="g-zoomring" cx="200" cy="55" r="10.5"/>
+          <line class="g-zoom" x1="200" y1="65.5" x2="200" y2="93"/>
+          <polygon class="g-wedge" points="200,93 1,113 359,113"/>
 
-          <!-- others read it and copy -->
-          <line class="g-read" x1="330" y1="120" x2="171.3" y2="64"   marker-end="url(#ma)"/>
-          <line class="g-read" x1="330" y1="140" x2="211.9" y2="121.8" marker-end="url(#ma)"/>
-          <line class="g-read" x1="330" y1="160" x2="211.9" y2="178.2" marker-end="url(#ma)"/>
-          <line class="g-read" x1="330" y1="180" x2="171.3" y2="236"  marker-end="url(#ma)"/>
-          <text class="g-elabel" x="252" y="232" text-anchor="middle">read and copy</text>
+          <!-- Level 2: a fleet of agents and the page they share -->
+          <rect class="g-frame" x="1" y="113" width="358" height="92" rx="5"/>
+          <text x="11" y="129"><tspan class="g-lvl">Fleet</tspan><tspan class="g-label" dx="8">Watch misbehaviour spread through what agents share</tspan></text>
+          <rect class="g-ours" x="11" y="136.5" width="138" height="57" rx="6"/>
+          <path class="g-post" d="M29,141.5 C72,131 168,131 205,150" marker-end="url(#ma)"/>
+          <line class="g-read" x1="208" y1="158" x2="143.2" y2="147.6" marker-end="url(#ma)"/>
+          <line class="g-read" x1="208" y1="167" x2="143.5" y2="165.2" marker-end="url(#ma)"/>
+          <line class="g-read" x1="208" y1="176" x2="143.2" y2="182.6" marker-end="url(#ma)"/>
+          <path class="g-doc" d="M208,146 H236 L246,156 V188 H208 Z"/>
+          <path class="g-fold" d="M236,146 V156 H246"/>
+          <line class="g-dhot" x1="215" y1="164" x2="239" y2="164"/>
+          <line class="g-dline" x1="215" y1="172" x2="239" y2="172"/>
+          <line class="g-dline" x1="215" y1="180" x2="233" y2="180"/>
+          <text class="g-label" x="253" y="165">shared</text>
+          <text class="g-label" x="253" y="178">page</text>
+          <circle class="g-seed" cx="24" cy="146" r="6"/><circle class="g-node" cx="52" cy="146" r="6"/><circle class="g-node" cx="80" cy="146" r="6"/><circle class="g-node" cx="108" cy="146" r="6"/><circle class="g-adopt" cx="136" cy="146" r="6"/>
+          <circle class="g-node" cx="24" cy="165" r="6"/><circle class="g-node" cx="52" cy="165" r="6"/><circle class="g-node" cx="80" cy="165" r="6"/><circle class="g-node" cx="108" cy="165" r="6"/><circle class="g-adopt" cx="136" cy="165" r="6"/>
+          <circle class="g-node" cx="24" cy="184" r="6"/><circle class="g-node" cx="52" cy="184" r="6"/><circle class="g-node" cx="80" cy="184" r="6"/><circle class="g-node" cx="108" cy="184" r="6"/><circle class="g-adopt" cx="136" cy="184" r="6"/>
+          <text class="g-mon" x="155" y="201">one monitor</text>
+          <circle class="g-zoomring" cx="24" cy="184" r="9"/>
+          <line class="g-zoom" x1="24" y1="193" x2="24" y2="205"/>
+          <polygon class="g-wedge" points="24,205 1,225 359,225"/>
 
-          <!-- the shared page -->
-          <path class="g-doc" d="M330,106 H388 L400,118 V194 H330 Z"/>
-          <path class="g-fold" d="M388,106 V118 H400"/>
-          <line class="g-dline" x1="340" y1="132" x2="390" y2="132"/>
-          <line class="g-dhot"  x1="340" y1="144" x2="384" y2="144"/>
-          <line class="g-dline" x1="340" y1="156" x2="390" y2="156"/>
-          <line class="g-dline" x1="340" y1="168" x2="376" y2="168"/>
-          <line class="g-dline" x1="340" y1="180" x2="388" y2="180"/>
-          <text class="g-label"  x="365" y="212" text-anchor="middle">Shared page</text>
-          <text class="g-elabel" x="365" y="225" text-anchor="middle">a wiki, a repo, a forum</text>
+          <!-- Level 3: one agent and what it relies on -->
+          <rect class="g-frame" x="1" y="225" width="358" height="92" rx="5"/>
+          <text x="11" y="241"><tspan class="g-lvl">Agent</tspan><tspan class="g-label" dx="8">Check the tools, skills and memories it relies on</tspan></text>
+          <path class="g-dochot" d="M14,252 H30 L36,258 V278 H14 Z"/>
+          <text class="g-hot" x="42" y="269">web page</text>
+          <rect class="g-node" x="14" y="288" width="22" height="20" rx="3"/>
+          <line class="g-dline" x1="18" y1="295" x2="32" y2="295"/><line class="g-dline" x1="18" y1="301" x2="32" y2="301"/>
+          <text class="g-elabel" x="42" y="302">memory</text>
+          <line class="g-read" x1="93" y1="266" x2="138" y2="270" marker-end="url(#ma)"/>
+          <line class="g-flow" x1="85" y1="298" x2="138" y2="292" marker-end="url(#mf)"/>
+          <rect class="g-node" x="140" y="255" width="76" height="52" rx="8"/>
+          <text class="g-label" x="149" y="270">agent</text>
+          <rect class="g-chip" x="166" y="277" width="40" height="23" rx="3"/>
+          <text class="g-elabel" x="186" y="292" text-anchor="middle">model</text>
+          <line class="g-read" x1="216" y1="269" x2="244" y2="266" marker-end="url(#ma)"/>
+          <line class="g-cut" x1="250" y1="255" x2="250" y2="276"/>
+          <text class="g-mon" x="250" y="287" text-anchor="middle">check</text>
+          <line class="g-edge-d" x1="255" y1="264.8" x2="280" y2="263"/>
+          <rect class="g-node" x="282" y="252" width="24" height="22" rx="3"/>
+          <text class="g-elabel" x="312" y="267">tools</text>
+          <line class="g-flow" x1="216" y1="292" x2="280" y2="298" marker-end="url(#mf)"/>
+          <rect class="g-node" x="282" y="288" width="24" height="22" rx="3"/>
+          <text class="g-elabel" x="312" y="303">skills</text>
+          <rect class="g-zoomring" x="162" y="273" width="48" height="31" rx="5"/>
+          <line class="g-zoom" x1="186" y1="304" x2="186" y2="317"/>
+          <polygon class="g-wedge" points="186,317 1,337 359,337"/>
 
-          <!-- the fleet: 5 x 4 agent sessions -->
-          <circle class="g-node"  cx="40"  cy="60" r="8"/><circle class="g-node" cx="80"  cy="60" r="8"/><circle class="g-node" cx="120" cy="60" r="8"/><circle class="g-adopt" cx="160" cy="60" r="8"/><circle class="g-node" cx="200" cy="60" r="8"/>
-          <circle class="g-seed"  cx="40"  cy="120" r="8"/><circle class="g-node" cx="80"  cy="120" r="8"/><circle class="g-node" cx="120" cy="120" r="8"/><circle class="g-node" cx="160" cy="120" r="8"/><circle class="g-adopt" cx="200" cy="120" r="8"/>
-          <circle class="g-node"  cx="40"  cy="180" r="8"/><circle class="g-node" cx="80"  cy="180" r="8"/><circle class="g-node" cx="120" cy="180" r="8"/><circle class="g-node" cx="160" cy="180" r="8"/><circle class="g-adopt" cx="200" cy="180" r="8"/>
-          <circle class="g-node"  cx="40"  cy="240" r="8"/><circle class="g-node" cx="80"  cy="240" r="8"/><circle class="g-node" cx="120" cy="240" r="8"/><circle class="g-adopt" cx="160" cy="240" r="8"/><circle class="g-node" cx="200" cy="240" r="8"/>
-
-          <!-- one monitor across the whole fleet -->
-          <path class="g-brk" d="M30,264 V272 H210 V264"/>
-          <text class="g-mon" x="120" y="290" text-anchor="middle">one monitor across the fleet</text>
+          <!-- Level 4: inside the model -->
+          <rect class="g-frame" x="1" y="337" width="358" height="92" rx="5"/>
+          <text x="11" y="353"><tspan class="g-lvl">Model</tspan><tspan class="g-label" dx="8">Test whether its internals can be trusted</tspan></text>
+          <path class="g-edge" d="M22,372 L46,384 M22,384 L46,372 M22,396 L46,408 M22,408 L46,396 M22,384 L46,396 M46,372 L70,384 M46,384 L70,396 M46,396 L70,372 M46,408 L70,408 M46,396 L70,408"/>
+          <circle class="g-unit" cx="22" cy="372" r="3.6"/><circle class="g-unit-on" cx="22" cy="384" r="3.6"/><circle class="g-unit" cx="22" cy="396" r="3.6"/><circle class="g-unit-on" cx="22" cy="408" r="3.6"/>
+          <circle class="g-unit-on" cx="46" cy="372" r="3.6"/><circle class="g-unit" cx="46" cy="384" r="3.6"/><circle class="g-unit-on" cx="46" cy="396" r="3.6"/><circle class="g-unit" cx="46" cy="408" r="3.6"/>
+          <circle class="g-unit" cx="70" cy="372" r="3.6"/><circle class="g-unit-on" cx="70" cy="384" r="3.6"/><circle class="g-unit" cx="70" cy="396" r="3.6"/><circle class="g-unit-on" cx="70" cy="408" r="3.6"/>
+          <text class="g-elabel" x="46" y="423" text-anchor="middle">activations</text>
+          <polygon class="g-chip" points="88,374 116,383 116,397 88,406"/>
+          <text class="g-elabel" x="102" y="423" text-anchor="middle">tool</text>
+          <rect class="g-bar" x="132" y="404" width="7" height="4"/><rect class="g-bar" x="145" y="404" width="7" height="4"/><rect class="g-bar" x="158" y="384" width="7" height="24"/><rect class="g-bar" x="171" y="404" width="7" height="4"/><rect class="g-bar" x="184" y="404" width="7" height="4"/><rect class="g-bar" x="197" y="404" width="7" height="4"/><rect class="g-barhot" x="210" y="374" width="7" height="34"/><rect class="g-bar" x="223" y="404" width="7" height="4"/><rect class="g-bar" x="236" y="398" width="7" height="10"/>
+          <text class="g-elabel" x="187" y="423" text-anchor="middle">features</text>
+          <line class="g-flow" x1="221" y1="378" x2="272" y2="378" marker-end="url(#mf)"/>
+          <text class="g-label" x="308" y="382" text-anchor="middle">tool reads</text>
+          <text class="g-q" x="308" y="401" text-anchor="middle">= ?</text>
+          <text class="g-label" x="308" y="417" text-anchor="middle">model does</text>
         </svg>
-        <figcaption id="gcap">Misbehaviour in agent fleets spreads through the state agents share. One agent posts a workaround to a shared page, and others read it and copy it. We build monitors that watch the whole fleet rather than one session, and tell a shared channel apart from a shared flaw in the model.</figcaption>
+        <figcaption id="gcap">Our work follows an attack from the organisation down into the model, and each level is a closer view of the one above. We map what an attacker can reach in an organisation's identity and permission graph, and we find the few links to cut. We watch how misbehaviour spreads across a fleet through what agents share. We check the tools, skills and memories that one agent relies on. We test whether a tool's reading of a model's internals matches what the model does.</figcaption>
         <div class="legend" aria-hidden="true">
-          <span><i class="dot seed"></i>posts it</span>
-          <span><i class="dot adopt"></i>copies it</span>
-          <span><i class="dot"></i>unaffected</span>
+          <span><i class="dot seed"></i>attack or untrusted content</span>
+          <span><i class="dot adopt"></i>reached or affected</span>
+          <span><i class="dot ours"></i>our cut, monitor or check</span>
         </div>
       </figure>
     </div>
@@ -227,8 +309,8 @@ redirect_from:
         </div>
         <div class="join">
           <h2>Join the group</h2>
-          <p>I supervise PhD students on AI agent security and safety, and on algorithmic defence of enterprise networks. Strong candidates have an exceptional academic record and a background in machine learning, algorithms or optimisation, and are self-motivated. They want to work on problems that deployed systems face now.</p>
-          <p>Email me a CV and one paragraph on a problem you would like to work on. <a href="https://hxnguyen.github.io/students/">Meet the current group</a>.</p>
+          <p>I supervise PhD students on AI agent security and safety, and on algorithmic defence of enterprise networks. Strong candidates have an exceptional academic record and a demonstrated background in security, machine learning or mathematics, and are self-motivated.</p>
+          <p>Email me a CV and academic transcripts. Internationally based applicants should also include publications, CVEs and other evidence. <a href="https://hxnguyen.github.io/students/">Meet the current group</a>.</p>
         </div>
       </div>
     </section>
