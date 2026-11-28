@@ -34,7 +34,7 @@ redirect_from:
       </div>
 
       <figure class="graph" aria-labelledby="gcap">
-        <svg viewBox="0 0 360 430" role="img" aria-label="Four levels of our work, each a closer view of the one above. Organisation: an attack path crosses an identity and permission graph through an agent and stops at a cut link. Fleet: one agent posts a workaround to a shared page, others copy it, and one monitor spans the fleet. Agent: an untrusted web page reaches a tool call through the agent, and a check sits before the tool. Model: a tool reads features from the model's activations, and we test whether the reading matches what the model does.">
+        <svg viewBox="-20 0 380 430" role="img" aria-label="Four levels of our work. Attacker: a coordinator directs a team of AI agents that scout, exploit, escalate and exfiltrate, as in the ARTEX framework. Organisation: the attack path crosses an identity and permission graph through an agent and stops at a cut link. Agent: an untrusted web page reaches a tool call through the agent, and a check sits before the tool. Model: a tool reads features from the model's activations, and we test whether the reading matches what the model does.">
           <style>
             .g-frame{fill:var(--paper);stroke:var(--rule);stroke-width:1}
             .g-lvl{fill:var(--accent);font:600 11px "IBM Plex Sans",sans-serif}
@@ -62,52 +62,49 @@ redirect_from:
             <marker id="mf" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="arr-flow" d="M0,0 L10,5 L0,10 Z"/></marker>
           </defs>
 
-          <!-- Level 1: the organisation's identity and permission graph -->
+          <!-- Level 1: the attacker, an agentic offensive framework -->
           <rect class="g-frame" x="1" y="1" width="358" height="92" rx="5"/>
-          <text x="11" y="17"><tspan class="g-lvl">Organisation</tspan><tspan class="g-label" dx="8">Map what an attacker can reach, then cut the path</tspan></text>
-          <path class="g-edge" d="M22,55 L64,39 M22,55 L64,71 M64,39 L108,55 M64,71 L108,55 M108,55 L152,39 M108,55 L152,71 M152,39 L200,55 M152,71 L200,55 M200,55 L246,39 M200,55 L246,71 M246,71 L300,55 M64,39 L152,39 M152,71 L246,71"/>
-          <path class="g-edge-d" d="M277,48 L294,53"/>
-          <polyline class="g-path" points="22,55 64,39 108,55 152,71 200,55 246,39 267.5,45.3" marker-end="url(#ma)"/>
-          <line class="g-cut" x1="276.8" y1="40.8" x2="272.8" y2="54.2"/>
-          <text class="g-mon" x="282" y="39">cut</text>
-          <circle class="g-seed" cx="22" cy="55" r="5.5"/>
-          <circle class="g-adopt" cx="64" cy="39" r="5"/><circle class="g-node" cx="64" cy="71" r="5"/>
-          <circle class="g-adopt" cx="108" cy="55" r="5"/>
-          <circle class="g-node" cx="152" cy="39" r="5"/><circle class="g-adopt" cx="152" cy="71" r="5"/>
-          <circle class="g-adopt" cx="200" cy="55" r="7"/>
-          <circle class="g-adopt" cx="246" cy="39" r="5"/>
-          <circle class="g-node" cx="246" cy="71" r="5"/><circle class="g-ours" cx="246" cy="71" r="8.5"/>
-          <rect class="g-node" x="294" y="49" width="12" height="12" rx="1.5"/>
-          <text class="g-hot" x="22" y="75" text-anchor="middle">entry</text>
-          <text class="g-elabel" x="200" y="41" text-anchor="middle">agent</text>
-          <text class="g-mon" x="246" y="89" text-anchor="middle">decoy</text>
-          <text class="g-label" x="311" y="59">admin</text>
-          <circle class="g-zoomring" cx="200" cy="55" r="10.5"/>
-          <line class="g-zoom" x1="200" y1="65.5" x2="200" y2="93"/>
-          <polygon class="g-wedge" points="200,93 1,113 359,113"/>
+          <text x="11" y="17"><tspan class="g-lvl">Attacker</tspan><tspan class="g-label" dx="8">A team of AI agents, as in ARTEX</tspan></text>
+          <line class="g-read" x1="150" y1="44" x2="67.3" y2="62.4" marker-end="url(#ma)"/>
+          <line class="g-read" x1="150" y1="44" x2="126.2" y2="59.8" marker-end="url(#ma)"/>
+          <line class="g-read" x1="150" y1="44" x2="173.8" y2="59.8" marker-end="url(#ma)"/>
+          <line class="g-read" x1="150" y1="44" x2="232.7" y2="62.4" marker-end="url(#ma)"/>
+          <circle class="g-seed" cx="150" cy="37" r="7"/>
+          <text class="g-label" x="162" y="41">coordinator</text>
+          <circle class="g-seed" cx="60" cy="64" r="5.5"/><circle class="g-seed" cx="120" cy="64" r="5.5"/><circle class="g-seed" cx="180" cy="64" r="5.5"/><circle class="g-seed" cx="240" cy="64" r="5.5"/>
+          <text class="g-elabel" x="60" y="84" text-anchor="middle">recon</text>
+          <text class="g-elabel" x="120" y="84" text-anchor="middle">exploit</text>
+          <text class="g-elabel" x="180" y="84" text-anchor="middle">escalate</text>
+          <text class="g-elabel" x="240" y="84" text-anchor="middle">exfiltrate</text>
+          <text class="g-label" x="350" y="47" text-anchor="end">agentic offensive</text>
+          <text class="g-label" x="350" y="60" text-anchor="end">framework</text>
 
-          <!-- Level 2: a fleet of agents and the page they share -->
-          <rect class="g-frame" x="1" y="113" width="358" height="92" rx="5"/>
-          <text x="11" y="129"><tspan class="g-lvl">Fleet</tspan><tspan class="g-label" dx="8">Watch misbehaviour spread through what agents share</tspan></text>
-          <rect class="g-ours" x="11" y="136.5" width="138" height="57" rx="6"/>
-          <path class="g-post" d="M29,141.5 C72,131 168,131 205,150" marker-end="url(#ma)"/>
-          <line class="g-read" x1="208" y1="158" x2="143.2" y2="147.6" marker-end="url(#ma)"/>
-          <line class="g-read" x1="208" y1="167" x2="143.5" y2="165.2" marker-end="url(#ma)"/>
-          <line class="g-read" x1="208" y1="176" x2="143.2" y2="182.6" marker-end="url(#ma)"/>
-          <path class="g-doc" d="M208,146 H236 L246,156 V188 H208 Z"/>
-          <path class="g-fold" d="M236,146 V156 H246"/>
-          <line class="g-dhot" x1="215" y1="164" x2="239" y2="164"/>
-          <line class="g-dline" x1="215" y1="172" x2="239" y2="172"/>
-          <line class="g-dline" x1="215" y1="180" x2="233" y2="180"/>
-          <text class="g-label" x="253" y="165">shared</text>
-          <text class="g-label" x="253" y="178">page</text>
-          <circle class="g-seed" cx="24" cy="146" r="6"/><circle class="g-node" cx="52" cy="146" r="6"/><circle class="g-node" cx="80" cy="146" r="6"/><circle class="g-node" cx="108" cy="146" r="6"/><circle class="g-adopt" cx="136" cy="146" r="6"/>
-          <circle class="g-node" cx="24" cy="165" r="6"/><circle class="g-node" cx="52" cy="165" r="6"/><circle class="g-node" cx="80" cy="165" r="6"/><circle class="g-node" cx="108" cy="165" r="6"/><circle class="g-adopt" cx="136" cy="165" r="6"/>
-          <circle class="g-node" cx="24" cy="184" r="6"/><circle class="g-node" cx="52" cy="184" r="6"/><circle class="g-node" cx="80" cy="184" r="6"/><circle class="g-node" cx="108" cy="184" r="6"/><circle class="g-adopt" cx="136" cy="184" r="6"/>
-          <text class="g-mon" x="155" y="201">one monitor</text>
-          <circle class="g-zoomring" cx="24" cy="184" r="9"/>
-          <line class="g-zoom" x1="24" y1="193" x2="24" y2="205"/>
-          <polygon class="g-wedge" points="24,205 1,225 359,225"/>
+          <!-- Level 2: the organisation's identity and permission graph (drawn at y + 112) -->
+          <g transform="translate(0,112)">
+            <rect class="g-frame" x="1" y="1" width="358" height="92" rx="5"/>
+            <text x="11" y="17"><tspan class="g-lvl">Organisation</tspan><tspan class="g-label" dx="8">Map what an attacker can reach, then cut the path</tspan></text>
+            <path class="g-edge" d="M22,55 L64,39 M22,55 L64,71 M64,39 L108,55 M64,71 L108,55 M108,55 L152,39 M108,55 L152,71 M152,39 L200,55 M152,71 L200,55 M200,55 L246,39 M200,55 L246,71 M246,71 L300,55 M64,39 L152,39 M152,71 L246,71"/>
+            <path class="g-edge-d" d="M277,48 L294,53"/>
+            <polyline class="g-path" points="22,55 64,39 108,55 152,71 200,55 246,39 267.5,45.3" marker-end="url(#ma)"/>
+            <line class="g-cut" x1="276.8" y1="40.8" x2="272.8" y2="54.2"/>
+            <text class="g-mon" x="282" y="39">cut</text>
+            <circle class="g-seed" cx="22" cy="55" r="5.5"/>
+            <circle class="g-adopt" cx="64" cy="39" r="5"/><circle class="g-node" cx="64" cy="71" r="5"/>
+            <circle class="g-adopt" cx="108" cy="55" r="5"/>
+            <circle class="g-node" cx="152" cy="39" r="5"/><circle class="g-adopt" cx="152" cy="71" r="5"/>
+            <circle class="g-adopt" cx="200" cy="55" r="7"/>
+            <circle class="g-adopt" cx="246" cy="39" r="5"/>
+            <circle class="g-node" cx="246" cy="71" r="5"/><circle class="g-ours" cx="246" cy="71" r="8.5"/>
+            <rect class="g-node" x="294" y="49" width="12" height="12" rx="1.5"/>
+            <text class="g-hot" x="22" y="75" text-anchor="middle">entry</text>
+            <text class="g-elabel" x="200" y="41" text-anchor="middle">agent</text>
+            <text class="g-mon" x="246" y="89" text-anchor="middle">decoy</text>
+            <text class="g-label" x="311" y="59">admin</text>
+            <circle class="g-zoomring" cx="200" cy="55" r="10.5"/>
+            <line class="g-zoom" x1="200" y1="65.5" x2="200" y2="93"/>
+            <polygon class="g-wedge" points="200,93 1,113 359,113"/>
+          </g>
+          <path class="g-post" d="M54.5,64 H-2 Q-10,64 -10,72 V159 Q-10,167 -2,167 H15" marker-end="url(#ma)"/>
 
           <!-- Level 3: one agent and what it relies on -->
           <rect class="g-frame" x="1" y="225" width="358" height="92" rx="5"/>
@@ -153,11 +150,11 @@ redirect_from:
           <text class="g-q" x="308" y="401" text-anchor="middle">= ?</text>
           <text class="g-label" x="308" y="417" text-anchor="middle">model does</text>
         </svg>
-        <figcaption id="gcap">We follow an attack from the organisation down into the model, and each level is a closer view of the one above.</figcaption>
+        <figcaption id="gcap">We follow an attack from an attacker that is itself a team of AI agents, through an organisation and one of its agents, down into the model.</figcaption>
         <div class="legend" aria-hidden="true">
           <span><i class="dot seed"></i>attack or untrusted content</span>
           <span><i class="dot adopt"></i>reached or affected</span>
-          <span><i class="dot ours"></i>our cut, monitor or check</span>
+          <span><i class="dot ours"></i>our cut, decoy or check</span>
         </div>
       </figure>
     </div>
